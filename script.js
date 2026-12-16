@@ -379,6 +379,16 @@ document.documentElement.classList.add('js');
     mountFuelgo();
   }
 
+  // Booking page: Calendly reports how tall its current step is, so the sheet
+  // grows with it instead of scrolling inside itself.
+  window.addEventListener('message', function (event) {
+    if (event.origin !== 'https://calendly.com') return;
+    if (!event.data || event.data.event !== 'calendly.page_height') return;
+    const frame = document.querySelector('iframe[data-booking]');
+    const height = parseInt(event.data.payload && event.data.payload.height, 10);
+    if (frame && height > 0) frame.style.height = height + 'px';
+  });
+
   mountPage();
   document.addEventListener('page:swap', function () {
     closeMenu();

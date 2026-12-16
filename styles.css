@@ -1681,9 +1681,9 @@ summary:focus-visible {
 .home-quote-line { font-style: italic; }
 .home-below .about-portrait img { aspect-ratio: 4 / 5; object-position: center 20%; }
 
-/* Selected projects: three flagship cards across a wider column. */
+/* Selected projects: four flagship cards, two by two. */
 .home-wide { max-width: 1280px; }
-.flagship-row { display: grid; gap: 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.flagship-row { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .flagship-row .project {
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1730,6 +1730,22 @@ html:not(.js) .home-below .life-belt { overflow-x: auto; }
 
 .contact-copy { color: var(--muted); font-size: 1.02rem; max-width: 56ch; }
 .home-contact .chip-row { margin-top: 22px; }
+
+/* Booking page: the calendar is a white sheet, like the resume. Below 650px wide
+   Calendly drops its own card and margins, so the sheet stays under that. */
+.book-layout {
+  align-items: start;
+  display: grid;
+  gap: 32px 64px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+}
+.book-copy { color: #d2d6de; font-size: 1.05rem; margin-top: 18px; max-width: 38ch; }
+.book-note { color: #b9bec9; font-size: 0.92rem; margin-top: 28px; max-width: 38ch; }
+.book-sheet { background: #fff; border-radius: 3px; box-shadow: var(--soft-shadow); overflow: hidden; }
+.book-sheet iframe { border: 0; display: block; height: 680px; min-height: 560px; width: 100%; }
+@media (max-width: 960px) {
+  .book-layout { grid-template-columns: minmax(0, 600px); }
+}
 
 /* Footer */
 .site-footer {
@@ -1956,7 +1972,7 @@ body:has(.site-backdrop) .project { background: rgba(5, 7, 12, 0.8); }
 
 @media (max-width: 860px) {
   .life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* On narrow screens the three cards become a swipeable row with the next one peeking in. */
+  /* On narrow screens the cards become a swipeable row with the next one peeking in. */
   .flagship-row {
     display: flex;
     gap: 14px;
@@ -2049,7 +2065,7 @@ body:has(.site-backdrop) .project { background: rgba(5, 7, 12, 0.8); }
   .home-now-label { margin-bottom: 6px; }
 }
 
-/* Narrow phones: keep the three hero links on one line. */
+/* Narrow phones: keep the hero links to two lines. */
 @media (max-width: 380px) {
   .home-actions { gap: 2px 10px; padding-left: 0.6rem; }
   .bracket-link { font-size: 0.9rem; }
