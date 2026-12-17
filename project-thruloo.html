@@ -20,7 +20,7 @@
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='50%25' y='54%25' dominant-baseline='central' text-anchor='middle' font-family='monospace' font-weight='700' font-size='12' fill='%23fff'>dr</text></svg>" />
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="styles.css?v=63" />
+  <link rel="stylesheet" href="styles.css?v=64" />
   <link rel="stylesheet" href="assets/cinematic/cinematic-hero.css?v=53" />
 </head>
 
@@ -63,6 +63,9 @@
           <a class="case-back" href="projects.html">← all projects</a>
           <h1 class="section-title">thruloo</h1>
           <p class="case-lede">A 3D model of the University of Waterloo campus that runs in the browser. Search any building or room, get the fastest walking route outdoors or through the tunnels, and watch a camera fly it so you know exactly how to get there.</p>
+          <h2>why i built it</h2>
+          <p>I couldn’t find my way through Waterloo’s tunnels. I’d been using WATIsGrass, a tunnel map built by <a class="text-link" href="https://www.linkedin.com/in/rickyqin/" target="_blank" rel="noopener noreferrer">Ricky Qin</a> and <a class="text-link" href="https://www.linkedin.com/in/manasva-katyal/" target="_blank" rel="noopener noreferrer">Manasva Katyal</a>. Their data is great, but I kept wishing I could see the routes in 3D instead of on a flat map.</p>
+          <p>So I took their tunnel data and rebuilt the whole campus as a 3D world you can explore in your browser. I built it for myself, and within days hundreds of people were using it.</p>
           <dl class="case-facts">
             <div><dt>role</dt><dd>Solo project: data pipeline, routing and 3D scene</dd></div>
             <div><dt>when</dt><dd>November 2026</dd></div>
@@ -87,7 +90,7 @@
           <ul>
             <li>A data pipeline pulls the campus from OpenStreetMap, cleans and classifies it, and bakes it into a route graph in local metres, with doors.</li>
             <li>Routing is an A* search with a cost profile for each route type, written as plain TypeScript with unit tests.</li>
-            <li>The indoor and tunnel network comes from the open-source WATIsGrass project by Ricky Qin and Manasva Katyal (GPL-3.0); ThruLoo generates its indoor route graph from that data.</li>
+            <li>The indoor and tunnel network comes from the open-source WATIsGrass project by <a class="text-link" href="https://www.linkedin.com/in/rickyqin/" target="_blank" rel="noopener noreferrer">Ricky Qin</a> and <a class="text-link" href="https://www.linkedin.com/in/manasva-katyal/" target="_blank" rel="noopener noreferrer">Manasva Katyal</a> (GPL-3.0); ThruLoo generates its indoor route graph from that data.</li>
             <li>Tests cover routing, graph building, the indoor import and real campus routes.</li>
           </ul>
           <h2>what it taught me</h2>

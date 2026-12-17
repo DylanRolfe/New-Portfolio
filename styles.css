@@ -1605,6 +1605,7 @@ summary:focus-visible {
 
 .text-link { border-bottom: 1px solid currentColor; color: #7fb0ff; }
 .text-link:hover { color: #b9d4ff; }
+.case-panel > p:not([class]) + p:not([class]) { margin-top: 14px; }
 .nav-ext { font-size: 0.8em; opacity: 0.7; }
 
 /* Links that act like buttons, in the site's own vocabulary.
