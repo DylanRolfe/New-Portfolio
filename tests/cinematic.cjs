@@ -24,7 +24,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8765';
     const page = await makePage({viewport:{width:1280,height:720}});
     await page.route('**/__renderer_test', route => route.fulfill({contentType:'text/html',body:`
       <base href="${base}/"><style>body{margin:0}#hero,.cinematic-art,canvas,img{position:absolute;inset:0;width:100%;height:100%}img{visibility:hidden}</style>
-      <div id="hero" data-stage="revealing"><div class="cinematic-art"><img src="assets/cinematic/Images/painting-desktop.webp" data-mask="assets/cinematic/Images/sky-desktop.png" data-flow="assets/cinematic/Images/flow-desktop.png"><canvas></canvas></div></div>`}));
+      <div id="hero" data-stage="revealing"><div class="cinematic-art"><img src="assets/cinematic/Images/painting-desktop.webp" data-mask="assets/cinematic/Images/sky-desktop.png" data-flow="assets/cinematic/Images/flow-desktop.webp"><canvas></canvas></div></div>`}));
     await page.goto(base+'/__renderer_test');
     const renderer = await page.evaluate(async () => {
       let now=1000, id=0; const frames=new Map();

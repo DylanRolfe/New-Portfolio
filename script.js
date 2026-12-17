@@ -282,6 +282,27 @@ document.documentElement.classList.add('js');
     });
   }
 
+  // The photo rows hold about 30 pictures. They wait until someone scrolls near
+  // them, so they never compete with the opening film for a slow connection.
+  function mountLatePhotos() {
+    const load = function (belt) {
+      belt.querySelectorAll('img[data-src]').forEach(function (img) {
+        img.src = img.getAttribute('data-src');
+        img.removeAttribute('data-src');
+      });
+    };
+    document.querySelectorAll('.life-belt').forEach(function (belt) {
+      if (!belt.querySelector('img[data-src]')) return;
+      if (!('IntersectionObserver' in window)) { load(belt); return; }
+      const watcher = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        watcher.disconnect();
+        load(belt);
+      }, { rootMargin: '900px 0px' });
+      watcher.observe(belt);
+    });
+  }
+
   function mountLightbox() {
     const dialog = document.getElementById('lightbox');
     if (!dialog || !dialog.showModal || dialog.dataset.wired === '1') return;
@@ -375,6 +396,7 @@ document.documentElement.classList.add('js');
     mountReveal();
     mountTrail();
     mountBelt();
+    mountLatePhotos();
     mountLightbox();
     mountFuelgo();
   }

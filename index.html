@@ -22,9 +22,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" as="image" href="assets/cinematic/Images/opening-desktop-start.webp" media="(orientation: landscape)" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/cinematic/Images/opening-mobile-start.webp" media="(orientation: portrait)" fetchpriority="high" />
-  <link rel="preload" as="image" href="assets/cinematic/Images/painting-desktop.webp" media="(orientation: landscape)" />
-  <link rel="preload" as="image" href="assets/cinematic/Images/painting-mobile.webp" media="(orientation: portrait)" />
-  <link rel="stylesheet" href="styles.css?v=65" />
+  <link rel="stylesheet" href="styles.css?v=66" />
   <link rel="stylesheet" href="assets/cinematic/cinematic-hero.css?v=53" />
   <noscript><style>
     [data-cinematic-hero] :is(.cinematic-opening, .cinematic-video) { visibility: hidden !important; }
@@ -61,11 +59,11 @@
         <div class="cinematic-art">
           <picture>
             <source media="(orientation: portrait)" srcset="assets/cinematic/Images/painting-mobile.webp"
-                    data-mask="assets/cinematic/Images/sky-mobile.png" data-flow="assets/cinematic/Images/flow-mobile.png"
-                    data-intro="assets/cinematic/Images/hike-mobile.mp4#t=3.5" data-poster="assets/cinematic/Images/opening-mobile-start.webp">
+                    data-mask="assets/cinematic/Images/sky-mobile.png" data-flow="assets/cinematic/Images/flow-mobile.webp"
+                    data-intro="assets/cinematic/Images/hike-mobile-v2.mp4" data-poster="assets/cinematic/Images/opening-mobile-start.webp">
             <img class="cinematic-painting" src="assets/cinematic/Images/painting-desktop.webp" alt=""
-                 data-mask="assets/cinematic/Images/sky-desktop.png" data-flow="assets/cinematic/Images/flow-desktop.png"
-                 data-intro="assets/cinematic/Images/hike-desktop.mp4#t=1" data-poster="assets/cinematic/Images/opening-desktop-start.webp">
+                 data-mask="assets/cinematic/Images/sky-desktop.png" data-flow="assets/cinematic/Images/flow-desktop.webp"
+                 data-intro="assets/cinematic/Images/hike-desktop-v2.mp4" data-poster="assets/cinematic/Images/opening-desktop-start.webp">
           </picture>
           <canvas class="cinematic-canvas"></canvas>
         </div>
@@ -73,13 +71,12 @@
           <source media="(orientation: portrait)" srcset="assets/cinematic/Images/opening-mobile-start.webp">
           <img src="assets/cinematic/Images/opening-desktop-start.webp" alt="">
         </picture>
-        <!-- The landscape film starts 1 seconds in (#t=1) and hands off to the painting at data-photo-end,
-             so the camera moves for 4 seconds first; the portrait film starts at 3.5. To change either, edit #t=… here and in data-intro above,
-             data-intro-start, the copy fallback delay in cinematic-hero.css, and re-export the two
-             opening-*-start.webp posters from the same frame. -->
-        <video class="cinematic-video" autoplay muted playsinline preload="auto" data-intro-start="1" data-photo-end="5">
-          <source src="assets/cinematic/Images/hike-mobile.mp4#t=3.5" media="(orientation: portrait)" type="video/mp4">
-          <source src="assets/cinematic/Images/hike-desktop.mp4#t=1" type="video/mp4">
+        <!-- Both films are already trimmed to exactly what plays: 4 s in landscape, 1.5 s in portrait. Each starts on
+             the frame in its opening-*-start.webp poster and ends on the photo the painting covers. Keep them small:
+             a slow connection has a few seconds to load one before the painting starts without it. -->
+        <video class="cinematic-video" autoplay muted playsinline preload="auto">
+          <source src="assets/cinematic/Images/hike-mobile-v2.mp4" media="(orientation: portrait)" type="video/mp4">
+          <source src="assets/cinematic/Images/hike-desktop-v2.mp4" type="video/mp4">
         </video>
         <div class="cinematic-vignette"></div>
       </div>
@@ -125,7 +122,7 @@
           <div class="project-rows">
           <article class="project-row">
             <div class="project-media">
-              <img src="Images/moonwalker.webp" width="1700" height="1267" alt="Moonwalker, a small purple and black combat robot with a vertical spinner disc" loading="lazy" decoding="async" />
+              <img src="Images/moonwalker-thumb.webp" width="560" height="420" alt="Moonwalker, a small purple and black combat robot with a vertical spinner disc" loading="lazy" decoding="async" />
             </div>
             <div class="project-meta">
               <h3 class="tile-name"><a href="project-moonwalker.html">moonwalker</a></h3>
@@ -137,7 +134,7 @@
           </article>
           <article class="project-row">
             <div class="project-media">
-              <img src="Images/hanoi.webp" width="1600" height="1200" alt="The Tower of Hanoi gantry robot from the front, with its claw over three pegs" loading="lazy" decoding="async" />
+              <img src="Images/hanoi-thumb.webp" width="560" height="420" alt="The Tower of Hanoi gantry robot from the front, with its claw over three pegs" loading="lazy" decoding="async" />
             </div>
             <div class="project-meta">
               <h3 class="tile-name"><a href="project-tower-of-hanoi.html">tower of hanoi robot</a></h3>
@@ -149,7 +146,7 @@
           </article>
           <article class="project-row">
             <div class="project-media">
-              <img src="Images/cansat.webp" width="1200" height="1600" alt="Electronics and wiring inside a CanSat prototype" loading="lazy" decoding="async" />
+              <img src="Images/cansat-thumb.webp" width="560" height="420" alt="Electronics and wiring inside a CanSat prototype" loading="lazy" decoding="async" />
             </div>
             <div class="project-meta">
               <h3 class="tile-name"><a href="project-cansat.html">cansat</a></h3>
@@ -161,7 +158,7 @@
           </article>
           <article class="project-row">
             <div class="project-media">
-              <img src="Images/thruloo.webp" width="1400" height="875" alt="ThruLoo: a 3D walking view of the Waterloo campus with a route planner" loading="lazy" decoding="async" />
+              <img src="Images/thruloo-thumb.webp" width="560" height="420" alt="ThruLoo: a 3D walking view of the Waterloo campus with a route planner" loading="lazy" decoding="async" />
             </div>
             <div class="project-meta">
               <h3 class="tile-name"><a href="project-thruloo.html">thruloo</a></h3>
@@ -225,43 +222,43 @@
             <div class="life-belt-set">
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-campsite.webp" data-lightbox-alt="Tent pitched above a sea of clouds" aria-label="open photo: new biome unlocked">
-                <img src="Images/life-campsite.webp" width="900" height="1200" alt="Tent pitched above a sea of clouds" loading="lazy" decoding="async" />
+                <img data-src="Images/life-campsite.webp" width="900" height="1200" alt="Tent pitched above a sea of clouds" loading="lazy" decoding="async" />
               </button>
               <figcaption>new biome unlocked</figcaption>
             </figure>
             <figure class="life-card life-card-wide">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-strive-team.webp" data-lightbox-alt="Nine people in suits in front of STRIVE balloons and a Prosper backdrop" aria-label="open photo: the strive team">
-                <img src="Images/life-strive-team.webp" width="1500" height="1000" alt="Nine people in suits in front of STRIVE balloons and a Prosper backdrop" loading="lazy" decoding="async" />
+                <img data-src="Images/life-strive-team.webp" width="1500" height="1000" alt="Nine people in suits in front of STRIVE balloons and a Prosper backdrop" loading="lazy" decoding="async" />
               </button>
               <figcaption>the strive team</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-3dprint.webp" data-lightbox-alt="A full 3D-printed Batman figure on a desk" aria-label="open photo: a 3d-printed batman">
-                <img src="Images/life-3dprint.webp" width="900" height="1200" alt="A full 3D-printed Batman figure on a desk" loading="lazy" decoding="async" />
+                <img data-src="Images/life-3dprint.webp" width="900" height="1200" alt="A full 3D-printed Batman figure on a desk" loading="lazy" decoding="async" />
               </button>
               <figcaption>a 3d-printed batman</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-sunset-laps.webp" data-lightbox-alt="Skiers and snowboarders at the top of a run at sunset, above a city under low cloud" aria-label="open photo: sunset laps above the clouds">
-                <img src="Images/life-sunset-laps.webp" width="900" height="1199" alt="Skiers and snowboarders at the top of a run at sunset, above a city under low cloud" loading="lazy" decoding="async" />
+                <img data-src="Images/life-sunset-laps.webp" width="900" height="1199" alt="Skiers and snowboarders at the top of a run at sunset, above a city under low cloud" loading="lazy" decoding="async" />
               </button>
               <figcaption>sunset laps above the clouds</figcaption>
             </figure>
             <figure class="life-card life-card-wide">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-rome.webp" data-lightbox-alt="An orange sunset over the rooftops and domes of Rome" aria-label="open photo: rome turning orange">
-                <img src="Images/life-rome.webp" width="1500" height="1125" alt="An orange sunset over the rooftops and domes of Rome" loading="lazy" decoding="async" />
+                <img data-src="Images/life-rome.webp" width="1500" height="1125" alt="An orange sunset over the rooftops and domes of Rome" loading="lazy" decoding="async" />
               </button>
               <figcaption>rome turning orange</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-tentview.webp" data-lightbox-alt="Sunrise over mountains from inside a tent" aria-label="open photo: just an average morning">
-                <img src="Images/life-tentview.webp" width="900" height="1200" alt="Sunrise over mountains from inside a tent" loading="lazy" decoding="async" />
+                <img data-src="Images/life-tentview.webp" width="900" height="1200" alt="Sunrise over mountains from inside a tent" loading="lazy" decoding="async" />
               </button>
               <figcaption>just an average morning</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-chess.webp" data-lightbox-alt="A chess game just started, seen from the black side of the board" aria-label="open photo: your move">
-                <img src="Images/life-chess.webp" width="900" height="1200" alt="A chess game just started, seen from the black side of the board" loading="lazy" decoding="async" />
+                <img data-src="Images/life-chess.webp" width="900" height="1200" alt="A chess game just started, seen from the black side of the board" loading="lazy" decoding="async" />
               </button>
               <figcaption>your move</figcaption>
             </figure>
@@ -274,37 +271,37 @@
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-summit.webp" data-lightbox-alt="Standing on a summit rock with arms spread, facing a sunset over mountain ridges" aria-label="open photo: made it to the top">
-                <img src="Images/life-summit.webp" width="900" height="1200" alt="Standing on a summit rock with arms spread, facing a sunset over mountain ridges" loading="lazy" decoding="async" />
+                <img data-src="Images/life-summit.webp" width="900" height="1200" alt="Standing on a summit rock with arms spread, facing a sunset over mountain ridges" loading="lazy" decoding="async" />
               </button>
               <figcaption>made it to the top</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-boat.webp" data-lightbox-alt="A small boat anchored off a Spanish beach town, with lunch on the table" aria-label="open photo: lunch at anchor, spain">
-                <img src="Images/life-boat.webp" width="900" height="1200" alt="A small boat anchored off a Spanish beach town, with lunch on the table" loading="lazy" decoding="async" />
+                <img data-src="Images/life-boat.webp" width="900" height="1200" alt="A small boat anchored off a Spanish beach town, with lunch on the table" loading="lazy" decoding="async" />
               </button>
               <figcaption>lunch at anchor, spain</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-optimus.webp" data-lightbox-alt="A Tesla Optimus humanoid robot standing at an event" aria-label="open photo: sizing up the competition">
-                <img src="Images/life-optimus.webp" width="900" height="1200" alt="A Tesla Optimus humanoid robot standing at an event" loading="lazy" decoding="async" />
+                <img data-src="Images/life-optimus.webp" width="900" height="1200" alt="A Tesla Optimus humanoid robot standing at an event" loading="lazy" decoding="async" />
               </button>
               <figcaption>sizing up the competition</figcaption>
             </figure>
             <figure class="life-card life-card-wide">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-spaghetti-tower.webp" data-lightbox-alt="A group selfie in a lecture hall around a tower built from spaghetti and marshmallows" aria-label="open photo: spaghetti tower, structurally questionable">
-                <img src="Images/life-spaghetti-tower.webp" width="1179" height="884" alt="A group selfie in a lecture hall around a tower built from spaghetti and marshmallows" loading="lazy" decoding="async" />
+                <img data-src="Images/life-spaghetti-tower.webp" width="1179" height="884" alt="A group selfie in a lecture hall around a tower built from spaghetti and marshmallows" loading="lazy" decoding="async" />
               </button>
               <figcaption>spaghetti tower, structurally questionable</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-harbour.webp" data-lightbox-alt="The old harbour and lighthouse in Chania, Greece at dusk" aria-label="open photo: chania, greece at dusk">
-                <img src="Images/life-harbour.webp" width="900" height="1200" alt="The old harbour and lighthouse in Chania, Greece at dusk" loading="lazy" decoding="async" />
+                <img data-src="Images/life-harbour.webp" width="900" height="1200" alt="The old harbour and lighthouse in Chania, Greece at dusk" loading="lazy" decoding="async" />
               </button>
               <figcaption>chania, greece at dusk</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-arduino-night.webp" data-lightbox-alt="A packed lab of students wiring Arduinos and breadboards" aria-label="open photo: arduino night">
-                <img src="Images/life-arduino-night.webp" width="900" height="1200" alt="A packed lab of students wiring Arduinos and breadboards" loading="lazy" decoding="async" />
+                <img data-src="Images/life-arduino-night.webp" width="900" height="1200" alt="A packed lab of students wiring Arduinos and breadboards" loading="lazy" decoding="async" />
               </button>
               <figcaption>arduino night</figcaption>
             </figure>
@@ -316,91 +313,91 @@
             <div class="life-belt-set">
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-campfire.webp" data-lightbox-alt="A campfire on a grassy bluff overlooking islands and the sea" aria-label="open photo: fire with a view">
-                <img src="Images/life-campfire.webp" width="900" height="1600" alt="A campfire on a grassy bluff overlooking islands and the sea" loading="lazy" decoding="async" />
+                <img data-src="Images/life-campfire.webp" width="900" height="1600" alt="A campfire on a grassy bluff overlooking islands and the sea" loading="lazy" decoding="async" />
               </button>
               <figcaption>fire with a view</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-glacier.webp" data-lightbox-alt="Looking toward a glacier in Alaska" aria-label="open photo: feeling small in the best way">
-                <img src="Images/life-glacier.webp" width="900" height="1200" alt="Looking toward a glacier in Alaska" loading="lazy" decoding="async" />
+                <img data-src="Images/life-glacier.webp" width="900" height="1200" alt="Looking toward a glacier in Alaska" loading="lazy" decoding="async" />
               </button>
               <figcaption>feeling small in the best way</figcaption>
             </figure>
             <figure class="life-card life-card-wide">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-pumpkins.webp" data-lightbox-alt="Five carved pumpkins lit up on a windowsill at night" aria-label="open photo: pumpkin carving, taken seriously">
-                <img src="Images/life-pumpkins.webp" width="1242" height="828" alt="Five carved pumpkins lit up on a windowsill at night" loading="lazy" decoding="async" />
+                <img data-src="Images/life-pumpkins.webp" width="1242" height="828" alt="Five carved pumpkins lit up on a windowsill at night" loading="lazy" decoding="async" />
               </button>
               <figcaption>pumpkin carving, taken seriously</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-calculus-view.webp" data-lightbox-alt="A calculus problem on a laptop in a bright room with tall windows over a wide view" aria-label="open photo: calculus with a view">
-                <img src="Images/life-calculus-view.webp" width="900" height="1200" alt="A calculus problem on a laptop in a bright room with tall windows over a wide view" loading="lazy" decoding="async" />
+                <img data-src="Images/life-calculus-view.webp" width="900" height="1200" alt="A calculus problem on a laptop in a bright room with tall windows over a wide view" loading="lazy" decoding="async" />
               </button>
               <figcaption>calculus with a view</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-golden-hour.webp" data-lightbox-alt="Two friends in dress shirts by the water under an orange sunset" aria-label="open photo: golden hour on the water">
-                <img src="Images/life-golden-hour.webp" width="900" height="1200" alt="Two friends in dress shirts by the water under an orange sunset" loading="lazy" decoding="async" />
+                <img data-src="Images/life-golden-hour.webp" width="900" height="1200" alt="Two friends in dress shirts by the water under an orange sunset" loading="lazy" decoding="async" />
               </button>
               <figcaption>golden hour on the water</figcaption>
             </figure>
             <figure class="life-card life-card-wide">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-ridgelines.webp" data-lightbox-alt="Standing on a rocky summit looking out over forested mountain ranges" aria-label="open photo: north shore, all of it">
-                <img src="Images/life-ridgelines.webp" width="1500" height="1125" alt="Standing on a rocky summit looking out over forested mountain ranges" loading="lazy" decoding="async" />
+                <img data-src="Images/life-ridgelines.webp" width="1500" height="1125" alt="Standing on a rocky summit looking out over forested mountain ranges" loading="lazy" decoding="async" />
               </button>
               <figcaption>north shore, all of it</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-bluebird.webp" data-lightbox-alt="A snowboarder looking out over a snowy valley under a blue sky" aria-label="open photo: bluebird day">
-                <img src="Images/life-bluebird.webp" width="900" height="1200" alt="A snowboarder looking out over a snowy valley under a blue sky" loading="lazy" decoding="async" />
+                <img data-src="Images/life-bluebird.webp" width="900" height="1200" alt="A snowboarder looking out over a snowy valley under a blue sky" loading="lazy" decoding="async" />
               </button>
               <figcaption>bluebird day</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-minister.webp" data-lightbox-alt="Dylan with BC’s minister of AI on a stage after an event" aria-label="open photo: with bc’s minister of ai">
-                <img src="Images/life-minister.webp" width="806" height="1200" alt="Dylan with BC’s minister of AI on a stage after an event" loading="lazy" decoding="async" />
+                <img data-src="Images/life-minister.webp" width="806" height="1200" alt="Dylan with BC’s minister of AI on a stage after an event" loading="lazy" decoding="async" />
               </button>
               <figcaption>with bc’s minister of ai</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-rooftops.webp" data-lightbox-alt="White rooftops and bougainvillea above Alicante, Spain" aria-label="open photo: rooftops in alicante, spain">
-                <img src="Images/life-rooftops.webp" width="900" height="1200" alt="White rooftops and bougainvillea above Alicante, Spain" loading="lazy" decoding="async" />
+                <img data-src="Images/life-rooftops.webp" width="900" height="1200" alt="White rooftops and bougainvillea above Alicante, Spain" loading="lazy" decoding="async" />
               </button>
               <figcaption>rooftops in alicante, spain</figcaption>
             </figure>
             <figure class="life-card life-card-wide">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-ice.webp" data-lightbox-alt="A tidewater glacier meeting the sea, with ice floating in still water" aria-label="open photo: ice, up close">
-                <img src="Images/life-ice.webp" width="1500" height="1125" alt="A tidewater glacier meeting the sea, with ice floating in still water" loading="lazy" decoding="async" />
+                <img data-src="Images/life-ice.webp" width="1500" height="1125" alt="A tidewater glacier meeting the sea, with ice floating in still water" loading="lazy" decoding="async" />
               </button>
               <figcaption>ice, up close</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-polytopia.webp" data-lightbox-alt="A game of Polytopia in progress, ranked 1st on turn 14" aria-label="open photo: polytopia, sitting in 1st">
-                <img src="Images/life-polytopia.webp" width="900" height="1948" alt="A game of Polytopia in progress, ranked 1st on turn 14" loading="lazy" decoding="async" />
+                <img data-src="Images/life-polytopia.webp" width="900" height="1948" alt="A game of Polytopia in progress, ranked 1st on turn 14" loading="lazy" decoding="async" />
               </button>
               <figcaption>polytopia, sitting in 1st</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-ferry-food.webp" data-lightbox-alt="A burger, fries and a drink on a cafeteria tray" aria-label="open photo: ferry food hits different">
-                <img src="Images/life-ferry-food.webp" width="900" height="1200" alt="A burger, fries and a drink on a cafeteria tray" loading="lazy" decoding="async" />
+                <img data-src="Images/life-ferry-food.webp" width="900" height="1200" alt="A burger, fries and a drink on a cafeteria tray" loading="lazy" decoding="async" />
               </button>
               <figcaption>ferry food hits different</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-code-by-hand.webp" data-lightbox-alt="A desk with two screens and pages of handwritten code" aria-label="open photo: larp till you make it">
-                <img src="Images/life-code-by-hand.webp" width="900" height="1200" alt="A desk with two screens and pages of handwritten code" loading="lazy" decoding="async" />
+                <img data-src="Images/life-code-by-hand.webp" width="900" height="1200" alt="A desk with two screens and pages of handwritten code" loading="lazy" decoding="async" />
               </button>
               <figcaption>larp till you make it</figcaption>
             </figure>
             <figure class="life-card life-card-wide">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-speaker.webp" data-lightbox-alt="Three friends holding up a cardboard horn with a speaker in it" aria-label="open photo: it’s louder than it looks">
-                <img src="Images/life-speaker.webp" width="1500" height="1125" alt="Three friends holding up a cardboard horn with a speaker in it" loading="lazy" decoding="async" />
+                <img data-src="Images/life-speaker.webp" width="1500" height="1125" alt="Three friends holding up a cardboard horn with a speaker in it" loading="lazy" decoding="async" />
               </button>
               <figcaption>it’s louder than it looks</figcaption>
             </figure>
             <figure class="life-card">
               <button class="life-photo" type="button" data-lightbox-src="Images/life-dublin.webp" data-lightbox-alt="Pints of stout on a table above the rooftops of Dublin" aria-label="open photo: a pint above dublin">
-                <img src="Images/life-dublin.webp" width="900" height="1200" alt="Pints of stout on a table above the rooftops of Dublin" loading="lazy" decoding="async" />
+                <img data-src="Images/life-dublin.webp" width="900" height="1200" alt="Pints of stout on a table above the rooftops of Dublin" loading="lazy" decoding="async" />
               </button>
               <figcaption>a pint above dublin</figcaption>
             </figure>
@@ -433,9 +430,9 @@
     <p class="lightbox-caption"></p>
   </dialog>
 
-  <script src="script.js?v=36"></script>
+  <script src="script.js?v=37"></script>
   <script src="assets/cinematic/site-nav.js?v=8"></script>
-  <script src="assets/cinematic/cinematic-hero.js?v=25" type="module"></script>
+  <script src="assets/cinematic/cinematic-hero.js?v=26" type="module"></script>
   <script src="assets/cinematic/mountain-expedition.js?v=9" type="module"></script>
 </body>
 

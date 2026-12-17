@@ -551,6 +551,7 @@ html:has(.expedition.is-live) .nav.nav-scrolled {
   width: 100%;
 }
 
+.life-photo img[data-src] { visibility: hidden; }
 .life-photo img {
   aspect-ratio: 4 / 3;
   object-fit: cover;

@@ -25,15 +25,13 @@ function startHero(hero) {
   let retryCount = 0;
   let filmStarted = false;
   let stallTimer = 0;
-  // The markup starts the film part-way in with a media fragment (#t=3.5), so the
-  // camera moves for about a second and a half before the painting takes over.
-  // Each film carries its own start time in its URL (#t=…): the landscape and
-  // portrait cuts begin at different points.
+  let refilling = false;
+  // The films are trimmed to what plays. A start time in the URL (#t=…) and a
+  // data-photo-end are still honoured if a longer cut is ever used.
   const startOf = url => Number((String(url).split('#t=')[1] || '').split(/[,&]/)[0]) || 0;
   const introStartNow = () => startOf(selected().dataset.intro) || Number(video.dataset.introStart) || 0;
   const sameFilm = (a, b) => a.split('#')[0] === b.split('#')[0];
-  // These six-second assets contain a baked-in morph after the photographic
-  // five-second mark. End the displayed cut here; never seek/reload at handoff.
+  // End the displayed cut here; never seek/reload at handoff.
   const cutEnd = () => Math.min(Number(video.dataset.photoEnd) || Infinity, video.duration || Infinity);
   const atEnd = () => video.ended || (video.currentTime > 0 && video.currentTime >= cutEnd());
 
@@ -91,6 +89,17 @@ function startHero(hero) {
     announce();
     scene.refresh();
   }
+  function allBuffered() {
+    const { buffered, duration } = video;
+    return buffered.length > 0 && buffered.end(buffered.length - 1) >= duration - .1;
+  }
+  function releaseFilm() {
+    video.autoplay = false;
+    video.querySelectorAll('source').forEach(source => source.remove());
+    if (!video.hasAttribute('src') && !video.currentSrc) return;
+    video.removeAttribute('src');
+    video.load();
+  }
   async function beginReveal() {
     if (preparing || handoff || hero.dataset.stage === 'revealing' || hero.dataset.stage === 'painted') return;
     if (away() || !onScreen()) return;
@@ -99,6 +108,9 @@ function startHero(hero) {
     const version = filmVersion;
     video.pause();
     holdFrame();
+    // Giving up on a film that is still arriving leaves the whole connection to
+    // the painting. The held frame, or the poster, stays on screen meanwhile.
+    if (!allBuffered()) releaseFilm();
     const ok = await scene.prime();
     preparing = false;
     if (version !== filmVersion || !allowed()) return;
@@ -110,10 +122,7 @@ function startHero(hero) {
       hero.dataset.stage = 'painted';
       rememberPainting();
       // The painted surface now owns the view; release the decoder and held frame.
-      video.autoplay = false;
-      video.querySelectorAll('source').forEach(source => source.remove());
-      video.removeAttribute('src');
-      video.load();
+      releaseFilm();
       held.width = held.height = 1;
     });
     if (!started) { showStill(); return; }
@@ -121,7 +130,7 @@ function startHero(hero) {
     announce();
   }
   function playback() {
-    if (hero.dataset.stage !== 'playing' || preparing || playPending || atEnd()) return;
+    if (hero.dataset.stage !== 'playing' || preparing || playPending || refilling || atEnd()) return;
     if (away() || !onScreen()) { video.pause(); return; }
     const version = filmVersion;
     clearTimeout(retryTimer);
@@ -182,14 +191,24 @@ function startHero(hero) {
     watchFrames();
   });
   // A film that starts and then runs dry (a connection that cannot keep up)
-  // hands over to the painting rather than freezing on a frame.
-  video.addEventListener('waiting', () => {
+  // pauses once until the rest has arrived, instead of stuttering. If that
+  // takes too long, the painting starts over the frame it stopped on.
+  function refill() {
+    if (!refilling || !allBuffered()) return;
+    refilling = false;
     clearTimeout(stallTimer);
-    if (!filmStarted) return;
+    playback();
+  }
+  video.addEventListener('waiting', () => {
+    if (!filmStarted || refilling || handoff || preparing || hero.dataset.stage !== 'playing' || allBuffered()) return;
+    refilling = true;
+    video.pause();
+    clearTimeout(stallTimer);
     stallTimer = setTimeout(() => {
-      if (hero.dataset.stage === 'playing' && !preparing && !handoff && video.readyState < 3) showStill();
-    }, 3000);
+      if (refilling && hero.dataset.stage === 'playing' && !preparing && !handoff) beginReveal();
+    }, 4500);
   });
+  for (const name of ['progress', 'suspend', 'canplaythrough']) video.addEventListener(name, refill);
   // Keep the paused last frame on screen until the brush canvas is ready.
   video.addEventListener('ended', () => {
     const version = filmVersion;
@@ -251,15 +270,17 @@ function startHero(hero) {
     // Play the opening only until completion or the first subpage departure.
     hero.dataset.stage = 'playing';
     loadCut(0);
-    scene.prime();
+    // Fetch the painting's extra textures once the film is in, or shortly after.
+    video.addEventListener('canplaythrough', () => scene.prime(), { once: true });
+    setTimeout(() => { if (!handoff) scene.prime(); }, 2500);
     // Every candidate file had already failed before this module ran.
     if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showStill();
-    // A connection too slow to have the film playable after four seconds gets
-    // the painting instead of a stalled photo. This only applies to a film that
+    // A connection too slow to have the film playable after four seconds paints
+    // over the opening photo instead of waiting. This only applies to a film that
     // never started: one that is playing is left alone, and blocked autoplay is
     // not affected, because there the film is buffered and waits for a tap.
     setTimeout(() => {
-      if (hero.dataset.stage === 'playing' && !filmStarted && !preparing && !handoff && video.readyState < 3) showStill();
+      if (hero.dataset.stage === 'playing' && !filmStarted && !preparing && !handoff && video.readyState < 3) beginReveal();
     }, 4000);
   }
 }
