@@ -91,6 +91,9 @@
     });
   }
 
+  // The page on screen, without its #anchor. Anchor jumps fire popstate too.
+  let shown = location.pathname + location.search;
+
   async function navigate(url, historyMode) {
     if (!skyArt()) { location.assign(url.href); return; }
     const mine = ++ticket;
@@ -116,7 +119,10 @@
     swapContent(doc);
     if (home) placeInHero(art);
     if (historyMode === 'push') history.pushState({ sky: 1 }, '', url.href);
-    window.scrollTo(0, 0);
+    shown = url.pathname + url.search;
+    const anchor = url.hash && document.getElementById(url.hash.slice(1));
+    if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
     document.dispatchEvent(new Event('page:swap'));
     // Intersection updates run before the next frame and can pause the sky.
     // Start it again after that.
@@ -140,6 +146,7 @@
   });
 
   window.addEventListener('popstate', function () {
+    if (location.pathname + location.search === shown) return;
     if (!skyArt() || !pagePattern.test(location.pathname)) return;
     navigate(new URL(location.href), 'skip');
   });

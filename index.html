@@ -24,11 +24,11 @@
   <link rel="preload" as="image" href="assets/cinematic/Images/opening-mobile-start.webp" media="(orientation: portrait)" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/cinematic/Images/painting-desktop.webp" media="(orientation: landscape)" />
   <link rel="preload" as="image" href="assets/cinematic/Images/painting-mobile.webp" media="(orientation: portrait)" />
-  <link rel="stylesheet" href="styles.css?v=62" />
-  <link rel="stylesheet" href="assets/cinematic/cinematic-hero.css?v=52" />
+  <link rel="stylesheet" href="styles.css?v=63" />
+  <link rel="stylesheet" href="assets/cinematic/cinematic-hero.css?v=53" />
   <noscript><style>
     [data-cinematic-hero] :is(.cinematic-opening, .cinematic-video) { visibility: hidden !important; }
-    [data-cinematic-hero] :is(.hero-copy > *, .hero-hud, .hero-next, .hero-scrim, .cinematic-vignette) {
+    [data-cinematic-hero] :is(.hero-copy > *, .hero-next, .hero-scrim, .cinematic-vignette) {
       animation: none !important; opacity: 1 !important; transform: none !important; visibility: visible !important;
     }
   </style></noscript>
@@ -45,9 +45,7 @@
         <li><a href="about.html">about</a></li>
         <li><a href="writing.html">writing</a></li>
         <li><a href="resume.html">resume</a></li>
-        <li><a href="https://github.com/DylanRolfe" target="_blank" rel="noopener noreferrer">github <span class="nav-ext" aria-hidden="true">↗</span></a></li>
-        <li><a href="https://linkedin.com/in/dylanrolfe" target="_blank" rel="noopener noreferrer">linkedin <span class="nav-ext" aria-hidden="true">↗</span></a></li>
-        <li><a href="mailto:hello@dylanrolfe.ca">email</a></li>
+        <li><a class="nav-book" href="book.html">book a call</a></li>
       </ul>
       <button class="nav-toggle" type="button" aria-label="open menu" aria-expanded="false">
         <span></span><span></span>
@@ -86,67 +84,109 @@
       </div>
       <div class="hero-scrim"></div>
 
-      <p class="hero-hud">
-        49.4339° n, 123.0069° w · 1,441 m ·
-        <a href="https://www.google.com/maps/place/49.433864,-123.006921/@49.433864,-123.006921,15z" target="_blank" rel="noopener noreferrer">coliseum mountain</a>
-      </p>
-
       <div class="hero-copy">
         <h1 class="home-brand">dylan rolfe</h1>
-        <ul class="home-bullets">
-          <li class="home-alum">
-            <img class="inline-logo inline-logo-crest" src="Images/waterloo-crest.png" width="256" height="256" alt="" />
-            <span class="chip chip-tan">1st-year mechatronics engineering @ uwaterloo</span>
-          </li>
-          <li>looking for <span class="chip chip-grey">summer 2027 internships</span> · class of 2031</li>
-          <li>i build robots, embedded hardware and ai tools</li>
-          <li>from vancouver &amp; london, uk · based in waterloo</li>
-        </ul>
-
-        <p class="home-actions">
-          <a class="bracket-link" href="projects.html">projects</a>
-          <a class="bracket-link" href="resume.html">resume</a>
-          <a class="bracket-link" href="book.html">book a call</a>
-          <a class="bracket-link" href="mailto:hello@dylanrolfe.ca">email</a>
-        </p>
-
-        <div class="home-now">
-          <p class="home-now-label">lately</p>
-          <ul>
-            <li>just finished: <a href="project-tower-of-hanoi.html">a robot that solves the tower of hanoi on its own</a></li>
-            <li>just competed: <a href="project-moonwalker.html">moonwalker, a 150 g combat robot</a></li>
+        <p class="home-tldr">i build robots, hardware and ai tools.</p>
+        <p class="home-line">mechatronics @ <strong class="paint-mark"><img src="Images/waterloo-crest.png" width="256" height="256" alt="" />waterloo</strong></p>
+        <p class="home-line">looking for <strong class="paint-line">summer 2027 co-ops</strong></p>
+        <div class="home-split">
+          <div>
+            <ul class="home-menu">
+              <li><a href="book.html"><b>book a call</b> <span>20 min, sundays</span></a></li>
+              <li><a href="#work"><b>projects</b> <span>robots, hardware, ai tools</span></a></li>
+              <li><a href="resume.html"><b>resume</b> <span>one page</span></a></li>
+            </ul>
+            <p class="home-links">
+              <a href="mailto:hello@dylanrolfe.ca">email</a>
+              <a href="https://linkedin.com/in/dylanrolfe" target="_blank" rel="noopener noreferrer">linkedin</a>
+              <a href="https://github.com/DylanRolfe" target="_blank" rel="noopener noreferrer">github</a>
+            </p>
+          </div>
+          <ul class="home-numbers">
+            <li class="home-number-main"><b>100,000+</b> <span>impressions on linkedin</span></li>
+            <li><b>1,000+ <i>users</i></b> <span>on my 3d campus map</span></li>
+            <li><b>300+ <i>people</i></b> <span>heard my wildfire pitch</span></li>
           </ul>
         </div>
       </div>
 
-      <a class="hero-next" href="#about">about, projects, skills <span aria-hidden="true">↓</span></a>
+      <a class="hero-next" href="#work">got a minute? keep scrolling <span aria-hidden="true">↓</span></a>
       <span class="cinematic-screenreader" role="status" aria-live="polite"></span>
     </header>
 
     <div class="home-below">
+      <section class="home-section" id="work" aria-labelledby="work-title">
+        <div class="container home-wide">
+          <div class="home-section-head">
+            <h2 class="section-title" id="work-title">projects</h2>
+            <a class="inline-link" href="projects.html">all projects →</a>
+          </div>
+          <div class="project-rows">
+          <article class="project-row">
+            <div class="project-media">
+              <img src="Images/moonwalker.webp" width="1700" height="1267" alt="Moonwalker, a small purple and black combat robot with a vertical spinner disc" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-meta">
+              <h3 class="tile-name"><a href="project-moonwalker.html">moonwalker</a></h3>
+              <p class="project-kind">combat robotics, team of 5, fall 2026</p>
+              <p class="project-desc">a 150 g combat robot. i designed the steel blade and cut it from 39.9 g to <strong>28.6 g</strong>.</p>
+              <p class="project-links"><a href="project-moonwalker.html">how i built it →</a></p>
+            </div>
+            <p class="project-stat"><b>28.6 g</b> steel blade, down from 39.9 g</p>
+          </article>
+          <article class="project-row">
+            <div class="project-media">
+              <img src="Images/hanoi.webp" width="1600" height="1200" alt="The Tower of Hanoi gantry robot from the front, with its claw over three pegs" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-meta">
+              <h3 class="tile-name"><a href="project-tower-of-hanoi.html">tower of hanoi robot</a></h3>
+              <p class="project-kind">robotics, team of 4, fall 2026</p>
+              <p class="project-desc">a robot that automatically solves the tower of hanoi. i designed, modelled and 3d printed the whole frame, and made the claw. it solved the <strong>whole puzzle without dropping a disc</strong>.</p>
+              <p class="project-links"><a href="project-tower-of-hanoi.html">how i built it →</a></p>
+            </div>
+            <p class="project-stat"><b>75,000+</b> views on the demo</p>
+          </article>
+          <article class="project-row">
+            <div class="project-media">
+              <img src="Images/cansat.webp" width="1200" height="1600" alt="Electronics and wiring inside a CanSat prototype" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-meta">
+              <h3 class="tile-name"><a href="project-cansat.html">cansat</a></h3>
+              <p class="project-kind">satellite payload, team lead, 2025 to 2026</p>
+              <p class="project-desc">a satellite the size of a soda can, on a <strong>$500 budget</strong>. i led the team and hand-soldered half the flight board when the pcb arrived dead.</p>
+              <p class="project-links"><a href="project-cansat.html">how i built it →</a></p>
+            </div>
+            <p class="project-stat"><b>$500</b> total budget</p>
+          </article>
+          <article class="project-row">
+            <div class="project-media">
+              <img src="Images/thruloo.webp" width="1400" height="875" alt="ThruLoo: a 3D walking view of the Waterloo campus with a route planner" loading="lazy" decoding="async" />
+            </div>
+            <div class="project-meta">
+              <h3 class="tile-name"><a href="project-thruloo.html">thruloo</a></h3>
+              <p class="project-kind">web app, solo, november 2026</p>
+              <p class="project-desc">a 3d map of the waterloo campus that finds your fastest walk, tunnels included. <strong>1,000+ users</strong>.</p>
+              <p class="project-links"><a href="project-thruloo.html">how i built it →</a><a href="https://thruloo.dylanrolfe.ca" target="_blank" rel="noopener noreferrer">try it ↗</a></p>
+            </div>
+            <p class="project-stat"><b>1,000+</b> users</p>
+          </article>
+          </div>
+        </div>
+      </section>
+
       <section class="home-section" id="about" aria-labelledby="about-title">
         <div class="container about-top">
           <div>
             <h2 class="section-title" id="about-title">about</h2>
             <div class="about-block">
               <p>
-                i'm dylan rolfe. from vancouver and london, uk, now based in waterloo,
-                <span class="chip chip-tan">studying mechatronics engineering @ uwaterloo</span>.
+                i'm from vancouver and london, uk, and now based in waterloo. i like breaking things down
+                and figuring out how they work so i can make them better.
               </p>
               <p>
-                looking for <span class="chip chip-grey">summer 2027 internships</span>.
-                i design and build integrated hardware and software systems:
-                <strong>a satellite payload with live lora telemetry</strong>, <strong>a 150 g combat robot</strong>,
-                and <strong>a 3d campus map used by over 1,000 people</strong>.
+                before university i built an ai drug-discovery tool, pitched a wildfire-detection system
+                to <strong>300+ people</strong>, and founded a window-cleaning company with a five-person team.
               </p>
-              <p>
-                before waterloo i built an ai drug-discovery tool, designed a wildfire-detection system
-                and pitched it to <strong>300+ people</strong>, and founded a window-cleaning company with a five-person team.
-              </p>
-              <p>
-                i like breaking things down and figuring out how they work so i can make them better.
-              </p>
-              <p class="home-quote-line">“the best way to predict the future is to invent it” <span class="quote-attr">— alan kay</span></p>
               <a class="inline-link" href="about.html">follow my journey so far →</a>
             </div>
           </div>
@@ -154,74 +194,7 @@
             <img src="Images/portrait.webp" width="640" height="800" alt="Dylan Rolfe" loading="lazy" decoding="async" />
           </figure>
         </div>
-      </section>
-
-      <section class="home-section" id="work" aria-labelledby="work-title">
-        <div class="container home-wide">
-          <div class="home-section-head">
-            <h2 class="section-title" id="work-title">featured projects</h2>
-            <a class="inline-link" href="projects.html">all projects →</a>
-          </div>
-          <div class="flagship-row">
-          <article class="project">
-            <div class="project-media project-tile">
-              <img src="Images/moonwalker.webp" width="1700" height="1267" alt="Moonwalker, a small purple and black combat robot with a vertical spinner disc" loading="lazy" decoding="async" />
-              <span class="tile-kicker">combat robotics · 2026</span>
-              <h3 class="tile-name"><a href="project-moonwalker.html">moonwalker</a></h3>
-              <span class="tile-note">150 g · vertical spinner</span>
-            </div>
-            <div class="project-meta">
-              <p class="project-stack">weapon design, electronics, assembly · team of 5</p>
-              <p class="project-desc">a 150 g combat robot built with watbots. i designed the steel spinner blade, then wired and assembled the robot.</p>
-              <p class="project-links"><a href="project-moonwalker.html">read more →</a></p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-media project-tile">
-              <img src="Images/hanoi.webp" width="1600" height="1200" alt="The Tower of Hanoi gantry robot from the front, with its claw over three pegs" loading="lazy" decoding="async" />
-              <span class="tile-kicker">robotics · 2026</span>
-              <h3 class="tile-name"><a href="project-tower-of-hanoi.html">tower of hanoi robot</a></h3>
-              <span class="tile-note">autonomous gantry · <strong>75,000+ views</strong></span>
-            </div>
-            <div class="project-meta">
-              <p class="project-stack">frame, claw and code · team of 4</p>
-              <p class="project-desc">a robot that automatically solves the tower of hanoi. i designed, modelled and 3d printed the whole frame, and made the claw. it solved the <strong>whole puzzle without dropping a disc</strong>.</p>
-              <p class="project-links"><a href="project-tower-of-hanoi.html">read more →</a></p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-media project-tile">
-              <img src="Images/cansat.webp" width="1200" height="1600" alt="Electronics and wiring inside a CanSat prototype" loading="lazy" decoding="async" />
-              <span class="tile-kicker">satellite payload · 2025–26</span>
-              <h3 class="tile-name"><a href="project-cansat.html">cansat</a></h3>
-              <span class="tile-note">team lead · 4 hz lora telemetry</span>
-            </div>
-            <div class="project-meta">
-              <p class="project-stack">team lead · team of 4</p>
-              <p class="project-desc">a soda-can-sized satellite on a <strong>$500 budget</strong>. i <strong>hand-soldered half the flight board</strong> when the custom pcb arrived dead.</p>
-              <p class="project-links"><a href="project-cansat.html">read more →</a></p>
-            </div>
-          </article>
-          <article class="project">
-            <div class="project-media project-tile">
-              <img src="Images/thruloo.webp" width="1400" height="875" alt="ThruLoo: a 3D walking view of the Waterloo campus with a route planner" loading="lazy" decoding="async" />
-              <span class="tile-kicker">web app · 2026</span>
-              <h3 class="tile-name"><a href="project-thruloo.html">thruloo</a></h3>
-              <span class="tile-note"><strong>1,000+ users</strong></span>
-            </div>
-            <div class="project-meta">
-              <p class="project-stack">3d campus map · live</p>
-              <p class="project-desc">a 3d, walkable map of the waterloo campus with tunnel and bridge routing. <strong>1,000+ users</strong>, with <strong>tens of students on it every day</strong>.</p>
-              <p class="project-links"><a href="project-thruloo.html">read more →</a><a href="https://thruloo.dylanrolfe.ca" target="_blank" rel="noopener noreferrer">try it ↗</a></p>
-            </div>
-          </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="home-section" id="skills" aria-labelledby="skills-title">
-        <div class="container">
-          <h2 class="section-title" id="skills-title">skills</h2>
+        <div class="container about-skills" id="skills">
           <dl class="skills keep-case">
             <div>
               <dt>hardware</dt>
@@ -438,10 +411,10 @@
       <section class="home-section home-contact" id="contact" aria-labelledby="contact-title">
         <div class="container">
           <h2 class="section-title" id="contact-title">get in touch</h2>
-          <p class="contact-copy">email me, or grab 20 minutes on a sunday.</p>
+          <p class="contact-copy">grab 20 minutes with me on a sunday, or send an email.</p>
           <p class="chip-row">
-            <a class="chip-link chip-link-tan" href="mailto:hello@dylanrolfe.ca">hello@dylanrolfe.ca</a>
             <a class="chip-link chip-link-tan" href="book.html">book a call</a>
+            <a class="chip-link" href="mailto:hello@dylanrolfe.ca">hello@dylanrolfe.ca</a>
             <a class="chip-link" href="resume.html">resume</a>
             <a class="chip-link" href="https://linkedin.com/in/dylanrolfe" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
             <a class="chip-link" href="https://github.com/DylanRolfe" target="_blank" rel="noopener noreferrer">github ↗</a>
@@ -460,7 +433,7 @@
   </dialog>
 
   <script src="script.js?v=36"></script>
-  <script src="assets/cinematic/site-nav.js?v=7"></script>
+  <script src="assets/cinematic/site-nav.js?v=8"></script>
   <script src="assets/cinematic/cinematic-hero.js?v=25" type="module"></script>
   <script src="assets/cinematic/mountain-expedition.js?v=9" type="module"></script>
 </body>
