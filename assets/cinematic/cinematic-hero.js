@@ -89,6 +89,15 @@ function startHero(hero) {
     announce();
     scene.refresh();
   }
+  // Without WebGL there are no brush strokes. Fade the painting in over the last
+  // photo instead of cutting to it.
+  function fadeToStill() {
+    showStill();
+    if (!art.animate) return;
+    hero.dataset.fading = '';
+    const done = () => { delete hero.dataset.fading; };
+    art.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1800, easing: 'ease-in-out' }).finished.then(done, done);
+  }
   function allBuffered() {
     const { buffered, duration } = video;
     return buffered.length > 0 && buffered.end(buffered.length - 1) >= duration - .1;
@@ -115,7 +124,7 @@ function startHero(hero) {
     preparing = false;
     if (version !== filmVersion || !allowed()) return;
     if (away() || !onScreen()) return;
-    if (!ok) { showStill(); return; }
+    if (!ok) { fadeToStill(); return; }
     handoff = true;
     const started = scene.startReveal(() => {
       if (version !== filmVersion) return;
@@ -125,7 +134,7 @@ function startHero(hero) {
       releaseFilm();
       held.width = held.height = 1;
     });
-    if (!started) { showStill(); return; }
+    if (!started) { fadeToStill(); return; }
     hero.dataset.stage = 'revealing';
     announce();
   }
@@ -218,10 +227,11 @@ function startHero(hero) {
   video.addEventListener('timeupdate', () => { if (atEnd()) beginReveal(); });
   video.addEventListener('error', () => { if (hero.dataset.stage === 'playing') beginReveal(); });
   // A file that cannot be fetched reports its error on the <source>, not the
-  // <video>. When the last candidate fails there is no film: show the painting.
+  // <video>. When the last candidate fails there is no film: go
+  // straight to painting over the opening photo.
   const lastSource = video.querySelector('source:last-of-type');
   if (lastSource) lastSource.addEventListener('error', () => {
-    if (hero.dataset.stage === 'playing' && video.readyState === 0) showStill();
+    if (hero.dataset.stage === 'playing' && video.readyState === 0) beginReveal();
   });
   painting.addEventListener('load', () => scene.refresh());
   portrait.addEventListener('change', () => {
@@ -274,7 +284,7 @@ function startHero(hero) {
     video.addEventListener('canplaythrough', () => scene.prime(), { once: true });
     setTimeout(() => { if (!handoff) scene.prime(); }, 2500);
     // Every candidate file had already failed before this module ran.
-    if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) showStill();
+    if (video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) beginReveal();
     // A connection too slow to have the film playable after four seconds paints
     // over the opening photo instead of waiting. This only applies to a film that
     // never started: one that is playing is left alone, and blocked autoplay is

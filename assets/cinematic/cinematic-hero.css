@@ -35,6 +35,9 @@
 [data-stage="revealing"] .cinematic-opening,
 [data-stage="painted"] .cinematic-opening,
 [data-stage="dissolving"] .cinematic-opening { visibility: hidden; }
+/* No WebGL: the photo stays put while the painting fades in over it. */
+[data-fading][data-stage="painted"] .cinematic-opening { visibility: visible; }
+[data-fading][data-held-frame][data-stage="painted"] .cinematic-hold { visibility: visible; }
 /* The held video stays underneath the brush. Copy, scrim, and vignette stay above it. */
 [data-stage="revealing"] .cinematic-art,
 [data-stage="painted"] .cinematic-art { z-index: 2; }
